@@ -100,11 +100,11 @@ export const ProjectsSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-16 items-center lg:items-start">
 
           {/* Stack stage */}
           <div
-            className="relative w-full lg:w-[52%] flex-shrink-0"
+            className="relative w-full lg:col-span-7 lg:row-start-1 order-1 flex-shrink-0"
             style={{ perspective: '1200px' }}
             onMouseDown={e => onDragStart(e.clientX)}
             onMouseUp={e => onDragEnd(e.clientX)}
@@ -161,7 +161,7 @@ export const ProjectsSection: React.FC = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-white/20 via-transparent to-transparent" />
                         {project.slug === 'skillhive' && (
                           <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#111111]/90 text-[10px] font-mono font-semibold text-white backdrop-blur-sm">
-                            <Briefcase className="w-3 h-3" /> Internship Experience
+                            <Briefcase className="w-3.5 h-3.5" /> Internship Experience
                           </div>
                         )}
                       </div>
@@ -179,49 +179,6 @@ export const ProjectsSection: React.FC = () => {
                 );
               })}
             </div>
-
-            {/* Navigation controls */}
-            <div className="flex items-center justify-between mt-6 px-1">
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => go(-1)}
-                  disabled={isAnimating}
-                  aria-label="Previous project"
-                  className="p-2.5 rounded-xl border border-[#D9D9D2] bg-white text-[#5F5F5F] hover:text-[#111111] hover:border-[#111111] transition-all disabled:opacity-40"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={() => go(1)}
-                  disabled={isAnimating}
-                  aria-label="Next project"
-                  className="p-2.5 rounded-xl border border-[#D9D9D2] bg-white text-[#5F5F5F] hover:text-[#111111] hover:border-[#111111] transition-all disabled:opacity-40"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-
-              <span className="font-mono text-xs text-[#5F5F5F] tabular-nums">
-                {String(activeIndex + 1).padStart(2, '0')} / {String(TOTAL).padStart(2, '0')}
-              </span>
-
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Project navigation">
-                {projectsData.map((p, i) => (
-                  <button
-                    key={p.id}
-                    role="tab"
-                    aria-selected={i === activeIndex}
-                    aria-label={`Go to project ${i + 1}`}
-                    onClick={() => goTo(i)}
-                    className={`rounded-full transition-all duration-300 ${
-                      i === activeIndex
-                        ? 'w-5 h-2 bg-[#FFD400]'
-                        : 'w-2 h-2 bg-[#D9D9D2] hover:bg-[#5F5F5F]'
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Info panel */}
@@ -232,7 +189,7 @@ export const ProjectsSection: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: direction * -24 }}
               transition={reducedMotion ? { duration: 0 } : { duration: 0.4, ease: 'easeOut' }}
-              className="w-full lg:w-[48%] space-y-6"
+              className="w-full lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center space-y-6 order-2"
               aria-live="polite"
               aria-atomic="true"
             >
@@ -296,6 +253,51 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </motion.div>
           </AnimatePresence>
+
+          {/* Navigation controls */}
+          <div className="w-full lg:col-span-7 lg:row-start-2 mt-6 lg:mt-6 px-1 order-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => go(-1)}
+                  disabled={isAnimating}
+                  aria-label="Previous project"
+                  className="p-2.5 rounded-xl border border-[#D9D9D2] bg-white text-[#5F5F5F] hover:text-[#111111] hover:border-[#111111] transition-all disabled:opacity-40"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={() => go(1)}
+                  disabled={isAnimating}
+                  aria-label="Next project"
+                  className="p-2.5 rounded-xl border border-[#D9D9D2] bg-white text-[#5F5F5F] hover:text-[#111111] hover:border-[#111111] transition-all disabled:opacity-40"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              <span className="font-mono text-xs text-[#5F5F5F] tabular-nums">
+                {String(activeIndex + 1).padStart(2, '0')} / {String(TOTAL).padStart(2, '0')}
+              </span>
+
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Project navigation">
+                {projectsData.map((p, i) => (
+                  <button
+                    key={p.id}
+                    role="tab"
+                    aria-selected={i === activeIndex}
+                    aria-label={`Go to project ${i + 1}`}
+                    onClick={() => goTo(i)}
+                    className={`rounded-full transition-all duration-300 ${
+                      i === activeIndex
+                        ? 'w-5 h-2 bg-[#FFD400]'
+                        : 'w-2 h-2 bg-[#D9D9D2] hover:bg-[#5F5F5F]'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

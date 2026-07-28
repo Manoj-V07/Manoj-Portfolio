@@ -66,15 +66,15 @@ export const ResumeView: React.FC = () => {
             <h2 className="text-base font-mono font-bold text-[#111111] uppercase tracking-widest border-b-2 border-[#FFD400] pb-1">Education</h2>
             <div className="space-y-4">
               {educationEntries.map(e => (
-                <div key={e.id} className="flex justify-between items-start text-xs">
-                  <div>
-                    <h3 className="font-heading font-bold text-sm text-[#111111]">{e.institution}</h3>
-                    <p className="text-[#5F5F5F]">{e.degree}</p>
-                    {e.details && <p className="text-[#5F5F5F] text-[11px] mt-1">{e.details}</p>}
+                <div key={e.id} className="flex flex-col md:flex-row md:justify-between md:items-start text-xs gap-2 md:gap-4 w-full">
+                  <div className="space-y-1 w-full md:w-auto">
+                    <h3 className="font-heading font-bold text-sm text-[#111111] break-words">{e.institution}</h3>
+                    <p className="text-[#5F5F5F] break-words">{e.degree}</p>
+                    {e.details && <p className="text-[#5F5F5F] text-[11px] mt-1 break-words leading-relaxed">{e.details}</p>}
                   </div>
-                  <div className="text-right shrink-0">
-                    <span className="font-mono text-[#111111] font-bold block">{e.score}</span>
-                    <span className="text-[#5F5F5F] font-mono">{e.period}</span>
+                  <div className="text-left md:text-right md:shrink-0 w-full md:w-auto font-mono text-xs space-y-0.5 md:space-y-0">
+                    <span className="text-[#111111] font-bold block">{e.score}</span>
+                    <span className="text-[#5F5F5F] font-mono block">{e.period}</span>
                   </div>
                 </div>
               ))}
@@ -112,15 +112,15 @@ export const ResumeView: React.FC = () => {
           {/* Projects */}
           <section className="space-y-4">
             <h2 className="text-base font-mono font-bold text-[#111111] uppercase tracking-widest border-b-2 border-[#FFD400] pb-1">Featured Projects</h2>
-            <div className="space-y-4 text-xs">
+            <div className="space-y-6 text-xs">
               {projectsData.map(p => (
-                <div key={p.id} className="space-y-1.5">
-                  <div className="flex justify-between items-start">
-                    <h3 className="font-heading font-bold text-sm text-[#111111]">{p.title}</h3>
-                    <span className="font-mono text-[#5F5F5F] shrink-0">{p.date}</span>
+                <div key={p.id} className="space-y-2 pb-2 border-b border-[#D9D9D2]/30 last:border-b-0 last:pb-0">
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1 md:gap-4">
+                    <h3 className="font-heading font-bold text-sm text-[#111111] break-words">{p.title}</h3>
+                    <span className="font-mono text-[#5F5F5F] text-xs shrink-0">{p.date}</span>
                   </div>
-                  <p className="text-[#5F5F5F]">{p.shortDescription}</p>
-                  <p className="text-[#5F5F5F] text-[11px] font-mono">Technologies: {p.technologies.join(', ')}</p>
+                  <p className="text-[#5F5F5F] break-words leading-relaxed">{p.shortDescription}</p>
+                  <p className="text-[#5F5F5F] text-[11px] font-mono break-words leading-normal">Technologies: {p.technologies.join(', ')}</p>
                 </div>
               ))}
             </div>
@@ -140,7 +140,7 @@ export const ResumeView: React.FC = () => {
               <h2 className="text-base font-mono font-bold text-[#111111] uppercase tracking-widest border-b-2 border-[#FFD400] pb-1">Certifications</h2>
               <ul className="space-y-1.5 text-xs text-[#5F5F5F]">
                 {certificationsList.map(c => (
-                  <li key={c.id}>{c.title} — {c.provider} ({c.year})</li>
+                  <li key={c.id}>{c.title} — {c.provider} <span className="hidden sm:inline">({c.year})</span></li>
                 ))}
               </ul>
             </section>

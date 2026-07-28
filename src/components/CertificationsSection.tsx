@@ -94,13 +94,13 @@ export const CertificationsSection: React.FC = () => {
                       className="object-cover"
                       sizes="(max-width: 640px) 90vw, 580px"
                     />
-                    <div className="absolute top-3 left-3 z-10">
-                      <span className="px-3 py-1 rounded-full bg-white/90 border border-[#D9D9D2] text-xs font-mono text-[#111111] font-semibold flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10">
+                      <span className="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/90 border border-[#D9D9D2] text-[10px] sm:text-xs font-mono text-[#111111] font-semibold flex items-center gap-1 sm:gap-1.5">
+                        <ShieldCheck className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-emerald-600" />
                         {cert.provider} Verified
                       </span>
                     </div>
-                    <div className="absolute top-3 right-3 z-10">
+                    <div className="absolute top-3 right-3 z-10 hidden sm:block">
                       <span className="text-xs font-mono text-[#5F5F5F] bg-white/90 px-2 py-1 rounded-full border border-[#D9D9D2]">
                         Issued {cert.year}
                       </span>
@@ -112,7 +112,7 @@ export const CertificationsSection: React.FC = () => {
                       <div>
                         <h3 className="text-xl font-heading font-extrabold text-[#111111]">{cert.title}</h3>
                         <span className="text-xs font-mono text-[#5F5F5F] font-semibold block mt-0.5">
-                          Issued by: {cert.provider} ({cert.year})
+                          Issued by: {cert.provider} <span className="hidden sm:inline">({cert.year})</span>
                         </span>
                       </div>
                       <a

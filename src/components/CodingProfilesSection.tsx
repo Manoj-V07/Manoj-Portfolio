@@ -55,10 +55,19 @@ export const CodingProfilesSection: React.FC = () => {
                 </a>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 text-center">
-                {profile.stats.map(stat => (
-                  <div key={stat.label} className="p-4 rounded-2xl bg-[#F3F3EE] border border-[#D9D9D2] space-y-1">
-                    <span className="text-2xl font-heading font-extrabold text-[#111111] block">{stat.value}</span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                {profile.stats.map((stat, sIdx) => (
+                  <div
+                    key={stat.label}
+                    className={`p-4 rounded-2xl bg-[#F3F3EE] border border-[#D9D9D2] space-y-1 flex flex-col justify-center ${
+                      sIdx === 2
+                        ? 'col-span-2 sm:col-span-1 max-w-[calc(50%-8px)] sm:max-w-none mx-auto w-full'
+                        : ''
+                    }`}
+                  >
+                    <span className="text-base min-[340px]:text-lg min-[400px]:text-xl sm:text-2xl font-heading font-extrabold text-[#111111] block whitespace-nowrap overflow-visible">
+                      {stat.value}
+                    </span>
                     <span className="text-[11px] font-mono text-[#5F5F5F] block">{stat.label}</span>
                   </div>
                 ))}
