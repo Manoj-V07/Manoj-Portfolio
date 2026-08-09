@@ -8,14 +8,14 @@ import { projectsData } from '@/data/projectsData';
 import { Github, ExternalLink, ArrowRight, Briefcase, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const PROJECT_IMAGES: Record<string, string> = {
-  skillhive: '/images/proj_skillhive.jpeg',
-  lunex: '/images/proj_lunex.jpeg',
-  'urban-prism': '/images/proj_urban.jpeg',
-  'safe-track': '/images/proj_safe.jpeg',
+  skillhive: '/images/proj_skillhive.png',
+  lunex: '/images/proj_lunex.png',
+  'urban-prism': '/images/proj_urban.png',
+  'safe-track': '/images/proj_safe.png',
 };
 
 const STACK_CONFIG = [
-  { scale: 1,    x: 0,  y: 0,  z: 40, opacity: 1,    blur: 0 },
+  { scale: 1, x: 0, y: 0, z: 40, opacity: 1, blur: 0 },
   { scale: 0.93, x: 22, y: 10, z: 30, opacity: 0.75, blur: 0 },
   { scale: 0.86, x: 40, y: 18, z: 20, opacity: 0.50, blur: 1 },
   { scale: 0.79, x: 55, y: 24, z: 10, opacity: 0.30, blur: 2 },
@@ -135,11 +135,10 @@ export const ProjectsSection: React.FC = () => {
                     onClick={() => !isActive && go(1)}
                   >
                     <div
-                      className={`w-full h-full rounded-2xl overflow-hidden border bg-white ${
-                        isActive
-                          ? 'border-[#D9D9D2] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.12)]'
-                          : 'border-[#D9D9D2] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.08)] cursor-pointer'
-                      }`}
+                      className={`w-full h-full rounded-2xl overflow-hidden border bg-white ${isActive
+                        ? 'border-[#D9D9D2] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.12)]'
+                        : 'border-[#D9D9D2] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.08)] cursor-pointer'
+                        }`}
                     >
                       <div className="relative w-full h-[68%]">
                         {imgSrc ? (
@@ -288,11 +287,10 @@ export const ProjectsSection: React.FC = () => {
                     aria-selected={i === activeIndex}
                     aria-label={`Go to project ${i + 1}`}
                     onClick={() => goTo(i)}
-                    className={`rounded-full transition-all duration-300 ${
-                      i === activeIndex
-                        ? 'w-5 h-2 bg-[#FFD400]'
-                        : 'w-2 h-2 bg-[#D9D9D2] hover:bg-[#5F5F5F]'
-                    }`}
+                    className={`rounded-full transition-all duration-300 ${i === activeIndex
+                      ? 'w-5 h-2 bg-[#FFD400]'
+                      : 'w-2 h-2 bg-[#D9D9D2] hover:bg-[#5F5F5F]'
+                      }`}
                   />
                 ))}
               </div>
